@@ -44,7 +44,7 @@ public class BookingApiController {
     }
 
     @PostMapping("/bookings")
-    public ResponseEntity<Map<String, String>> submitBooking(@Valid @RequestBody BookingRequest request, HttpServletRequest httpRequest) {
+    public ResponseEntity<Map<String, Object>> submitBooking(@Valid @RequestBody BookingRequest request, HttpServletRequest httpRequest) {
         try {
             // 1. Honeypot check
             if (request.getWebsiteUrl() != null && !request.getWebsiteUrl().trim().isEmpty()) {
@@ -89,8 +89,10 @@ public class BookingApiController {
             twilioSmsService.sendOwnerNotification(booking);
             return ResponseEntity.ok(Map.of(
                     "status", "success",
+                    "success", true,
                     "message", "Thank you! Your booking request has been sent.",
-                    "bookingReference", booking.getBookingReference()
+                    "bookingReference", booking.getBookingReference(),
+                    "enquiryId", booking.getBookingReference()
             ));
         } catch (Exception e) {
             log.error("Unexpected error while processing booking", e);

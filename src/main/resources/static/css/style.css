@@ -130,13 +130,14 @@ a.navbar-brand, .navbar-brand {
 }
 
 .navbar-brand > img {
-  width: 54px;
-  height: 54px;
-  object-fit: cover;
-  flex: 0 0 54px;
-  background: #16161a;
-  border: 2px solid var(--gold);
-  border-radius: 50%;
+  width: auto;
+  height: 50px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  background: #000;
+  border: 1.5px solid var(--gold);
+  border-radius: 8px;
+  padding: 2px 4px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
@@ -484,7 +485,7 @@ a.navbar-brand, .navbar-brand {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #050506;
+  background: #000;
   border: 1px solid rgba(201, 162, 75, 0.2);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
@@ -876,9 +877,9 @@ body { animation: site-page-in 0.65s ease both; }
   }
 
   .navbar-brand > img {
-    width: 46px;
-    height: 46px;
-    flex-basis: 46px;
+    width: auto;
+    height: 42px;
+    flex-basis: auto;
   }
 
   .navbar-brand {

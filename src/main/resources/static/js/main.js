@@ -444,6 +444,13 @@ function initBookingForm() {
       });
       const result = await res.json();
       if (res.ok) {
+        if (
+          result.success === true &&
+          result.enquiryId
+        ) {
+          window.HonkPixel?.lead(result.enquiryId);
+        }
+
         // Save customer details for frictionless future bookings
         if (data.fullName) localStorage.setItem("honk_fullName", data.fullName);
         if (data.phone) localStorage.setItem("honk_phone", data.phone);
@@ -581,6 +588,7 @@ function initTrackForm() {
     if (data.bookingStatus === "CONFIRMED") {
       calBtn.style.display = "block";
       calBtn.href = "/api/bookings/" + data.bookingReference + "/calendar";
+      window.HonkPixel?.schedule(data.bookingReference);
     } else {
       calBtn.style.display = "none";
     }
