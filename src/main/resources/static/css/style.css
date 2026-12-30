@@ -1557,4 +1557,73 @@ input.flatpickr-input.form-control-dark[readonly]:focus {
   box-shadow: 0 0 15px rgba(201, 162, 75, 0.25) !important;
 }
 
+/* ===================== CHRISTMAS OFFER BANNER ===================== */
+.christmas-offer-section {
+  padding: 40px 0 10px;
+  background: var(--black);
+}
+
+.christmas-banner-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 162, 75, 0.4);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(201, 162, 75, 0.12);
+  background: #0a0a0c;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.christmas-banner-wrap:hover {
+  transform: translateY(-2px);
+  border-color: rgba(201, 162, 75, 0.7);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(201, 162, 75, 0.22);
+}
+
+.christmas-banner-main-link {
+  display: block;
+}
+
+.christmas-banner-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.christmas-hotspot {
+  position: absolute;
+  top: 86.8%;
+  height: 9.2%;
+  border-radius: 999px;
+  z-index: 2;
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.christmas-hotspot-book {
+  left: 3.9%;
+  width: 26%;
+}
+
+.christmas-hotspot-call {
+  left: 31.2%;
+  width: 11.7%;
+}
+
+.christmas-hotspot:hover,
+.christmas-hotspot:focus-visible {
+  background-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 18px rgba(201, 162, 75, 0.55);
+  outline: none;
+}
+
+@media (max-width: 575px) {
+  .christmas-offer-section {
+    padding: 24px 0 0;
+  }
+
+  .christmas-banner-wrap {
+    border-radius: 10px;
+  }
+}
+
 
